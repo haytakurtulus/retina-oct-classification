@@ -1,0 +1,271 @@
+{
+  "n_explained_examples": 21,
+  "n_error_examples_analyzed": 10,
+  "methods": [
+    "Grad-CAM",
+    "Integrated Gradients (captum, 32 steps)"
+  ],
+  "parameter_randomization_test": {
+    "mean_spearman_r": 0.0396,
+    "std_spearman_r": 0.2719,
+    "interpretation": "Low correlation confirms explanations genuinely depend on learned model parameters."
+  },
+  "gradcam_vs_ig_agreement": {
+    "mean_spearman_r": 0.0317
+  },
+  "deletion_curve": {
+    "fractions": [
+      0.0,
+      0.1,
+      0.2,
+      0.30000000000000004,
+      0.4,
+      0.5,
+      0.6000000000000001,
+      0.7000000000000001,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "salient_mean_prob": [
+      0.7619,
+      0.589,
+      0.5712,
+      0.5741,
+      0.5554,
+      0.5129,
+      0.4285,
+      0.3619,
+      0.383,
+      0.2971,
+      0.1764
+    ],
+    "random_mean_prob": [
+      0.7619,
+      0.7097,
+      0.7345,
+      0.7023,
+      0.6842,
+      0.6558,
+      0.6454,
+      0.6066,
+      0.4554,
+      0.267,
+      0.1764
+    ],
+    "audc_salient": 0.4742,
+    "audc_random": 0.593
+  },
+  "explained_examples": [
+    {
+      "idx": 0,
+      "filename": "CNV-1016042-1.jpeg",
+      "true_class": "CNV",
+      "orig_pred": "CNV",
+      "orig_conf": 0.7632,
+      "tr_pred": "CNV",
+      "tr_conf": 0.7789,
+      "correct_orig": true
+    },
+    {
+      "idx": 1,
+      "filename": "CNV-1016042-2.jpeg",
+      "true_class": "CNV",
+      "orig_pred": "CNV",
+      "orig_conf": 0.7131,
+      "tr_pred": "CNV",
+      "tr_conf": 0.7712,
+      "correct_orig": true
+    },
+    {
+      "idx": 2,
+      "filename": "CNV-1016042-3.jpeg",
+      "true_class": "CNV",
+      "orig_pred": "CNV",
+      "orig_conf": 0.7471,
+      "tr_pred": "CNV",
+      "tr_conf": 0.75,
+      "correct_orig": true
+    },
+    {
+      "idx": 138,
+      "filename": "CNV-417468-1.jpeg",
+      "true_class": "CNV",
+      "orig_pred": "DME",
+      "orig_conf": 0.5363,
+      "tr_pred": "DME",
+      "tr_conf": 0.7459,
+      "correct_orig": false
+    },
+    {
+      "idx": 143,
+      "filename": "CNV-4283050-1.jpeg",
+      "true_class": "CNV",
+      "orig_pred": "DME",
+      "orig_conf": 0.5351,
+      "tr_pred": "CNV",
+      "tr_conf": 0.4971,
+      "correct_orig": false
+    },
+    {
+      "idx": 250,
+      "filename": "DME-1081406-1.jpeg",
+      "true_class": "DME",
+      "orig_pred": "DME",
+      "orig_conf": 0.9357,
+      "tr_pred": "DME",
+      "tr_conf": 0.8931,
+      "correct_orig": true
+    },
+    {
+      "idx": 251,
+      "filename": "DME-1102486-1.jpeg",
+      "true_class": "DME",
+      "orig_pred": "DME",
+      "orig_conf": 0.933,
+      "tr_pred": "DME",
+      "tr_conf": 0.8832,
+      "correct_orig": true
+    },
+    {
+      "idx": 252,
+      "filename": "DME-1102486-2.jpeg",
+      "true_class": "DME",
+      "orig_pred": "DME",
+      "orig_conf": 0.9356,
+      "tr_pred": "DME",
+      "tr_conf": 0.8915,
+      "correct_orig": true
+    },
+    {
+      "idx": 253,
+      "filename": "DME-1102486-3.jpeg",
+      "true_class": "DME",
+      "orig_pred": "DME",
+      "orig_conf": 0.9332,
+      "tr_pred": "DME",
+      "tr_conf": 0.8856,
+      "correct_orig": true
+    },
+    {
+      "idx": 254,
+      "filename": "DME-1102486-4.jpeg",
+      "true_class": "DME",
+      "orig_pred": "DME",
+      "orig_conf": 0.9347,
+      "tr_pred": "DME",
+      "tr_conf": 0.8976,
+      "correct_orig": true
+    },
+    {
+      "idx": 500,
+      "filename": "DRUSEN-1083159-1.jpeg",
+      "true_class": "DRUSEN",
+      "orig_pred": "DRUSEN",
+      "orig_conf": 0.9745,
+      "tr_pred": "DRUSEN",
+      "tr_conf": 0.9729,
+      "correct_orig": true
+    },
+    {
+      "idx": 501,
+      "filename": "DRUSEN-1112835-1.jpeg",
+      "true_class": "DRUSEN",
+      "orig_pred": "DRUSEN",
+      "orig_conf": 0.9712,
+      "tr_pred": "DRUSEN",
+      "tr_conf": 0.9634,
+      "correct_orig": true
+    },
+    {
+      "idx": 503,
+      "filename": "DRUSEN-1193659-1.jpeg",
+      "true_class": "DRUSEN",
+      "orig_pred": "DRUSEN",
+      "orig_conf": 0.9426,
+      "tr_pred": "DRUSEN",
+      "tr_conf": 0.9667,
+      "correct_orig": true
+    },
+    {
+      "idx": 502,
+      "filename": "DRUSEN-1173253-1.jpeg",
+      "true_class": "DRUSEN",
+      "orig_pred": "CNV",
+      "orig_conf": 0.6246,
+      "tr_pred": "DRUSEN",
+      "tr_conf": 0.9444,
+      "correct_orig": false
+    },
+    {
+      "idx": 715,
+      "filename": "DRUSEN-8870525-2.jpeg",
+      "true_class": "DRUSEN",
+      "orig_pred": "CNV",
+      "orig_conf": 0.6824,
+      "tr_pred": "CNV",
+      "tr_conf": 0.7338,
+      "correct_orig": false
+    },
+    {
+      "idx": 748,
+      "filename": "DRUSEN-9894035-2.jpeg",
+      "true_class": "DRUSEN",
+      "orig_pred": "CNV",
+      "orig_conf": 0.4887,
+      "tr_pred": "DRUSEN",
+      "tr_conf": 0.6406,
+      "correct_orig": false
+    },
+    {
+      "idx": 750,
+      "filename": "NORMAL-1017237-1.jpeg",
+      "true_class": "NORMAL",
+      "orig_pred": "NORMAL",
+      "orig_conf": 0.7346,
+      "tr_pred": "NORMAL",
+      "tr_conf": 0.733,
+      "correct_orig": true
+    },
+    {
+      "idx": 751,
+      "filename": "NORMAL-101880-1.jpeg",
+      "true_class": "NORMAL",
+      "orig_pred": "NORMAL",
+      "orig_conf": 0.7318,
+      "tr_pred": "NORMAL",
+      "tr_conf": 0.7303,
+      "correct_orig": true
+    },
+    {
+      "idx": 752,
+      "filename": "NORMAL-1025847-1.jpeg",
+      "true_class": "NORMAL",
+      "orig_pred": "NORMAL",
+      "orig_conf": 0.7369,
+      "tr_pred": "NORMAL",
+      "tr_conf": 0.7016,
+      "correct_orig": true
+    },
+    {
+      "idx": 806,
+      "filename": "NORMAL-2182640-1.jpeg",
+      "true_class": "NORMAL",
+      "orig_pred": "DRUSEN",
+      "orig_conf": 0.6611,
+      "tr_pred": "NORMAL",
+      "tr_conf": 0.6616,
+      "correct_orig": false
+    },
+    {
+      "idx": 830,
+      "filename": "NORMAL-2424949-1.jpeg",
+      "true_class": "NORMAL",
+      "orig_pred": "DRUSEN",
+      "orig_conf": 0.4843,
+      "tr_pred": "DRUSEN",
+      "tr_conf": 0.4922,
+      "correct_orig": false
+    }
+  ]
+}

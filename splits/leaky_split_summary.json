@@ -1,0 +1,24 @@
+{
+  "protocol": "Option B (Untouched Official OCT2017/train, patient-grouped StratifiedGroupKFold n=7 seed=42)",
+  "official_train_total": 83484,
+  "leaky_train_images": 71749,
+  "leaky_val_images": 11735,
+  "leaky_train_patients": 3936,
+  "leaky_val_patients": 654,
+  "leaky_train_val_patient_overlap": 0,
+  "leaky_train_class_counts": {
+    "CNV": 32326,
+    "NORMAL": 22204,
+    "DME": 9810,
+    "DRUSEN": 7409
+  },
+  "leaky_val_class_counts": {
+    "CNV": 4879,
+    "NORMAL": 4111,
+    "DME": 1538,
+    "DRUSEN": 1207
+  },
+  "test_patients_leaked_into_leaky_train": 479,
+  "test_images_from_leaked_patients": 766,
+  "test_images_exact_md5_in_leaky_train": 512
+}

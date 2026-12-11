@@ -1,0 +1,21 @@
+# Pinned environment for VS02 Kermany Retina OCT (Kermany Retina OCT Deep Learning
+# Tested on Python 3.10.x (Windows 11 / RTX 4070) and Python 3.13 (Kaggle Tesla T4).
+# Install PyTorch matching your CUDA version (or CPU wheel for predict.py):
+#   pip install torch==2.11.0 torchvision==0.26.0
+timm==1.0.31
+albumentations==2.0.8
+optuna==5.1.0
+scikit-learn==1.7.2
+scipy==1.15.3
+numpy==2.2.6
+pandas==2.3.3
+opencv-python-headless==5.1.0.95
+Pillow==12.3.0
+matplotlib==3.10.9
+seaborn==0.13.2
+tqdm==4.70.1
+joblib==1.6.0
+python-docx==1.2.0
+captum==0.9.0
+grad-cam==1.5.7
+nbformat==5.11.1

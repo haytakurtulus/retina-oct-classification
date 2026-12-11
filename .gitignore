@@ -1,0 +1,45 @@
+# Raw and extracted datasets (NEVER push to GitHub or DBS ZIP)
+Dataset/
+data/
+*.tar.gz
+*.zip
+*.rar
+*.7z
+
+# Model weights, caches, and large checkpoints
+outputs/checkpoints/
+outputs/audit/image_manifest.csv
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.keras
+*.onnx
+*.joblib
+*.npy
+
+# Private course assignment PDFs (kept local, not pushed publicly)
+docs/
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# Jupyter / IDE
+.ipynb_checkpoints/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Optuna / experiment temporary DBs
+*.db
+*.sqlite3
+wandb/
+mlruns/

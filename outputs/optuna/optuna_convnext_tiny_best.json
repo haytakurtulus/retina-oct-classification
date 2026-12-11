@@ -1,0 +1,15 @@
+{
+  "study_name": "optuna_convnext_tiny",
+  "model": "convnext_tiny",
+  "backbone": null,
+  "n_trials_total": 20,
+  "best_trial_number": 12,
+  "best_val_non512_bal_macro_f1": 0.8894,
+  "best_params": {
+    "lr": 2.1875688784778643e-05,
+    "weight_decay": 1.3117827815277488e-05,
+    "dropout": 0.15000000000000002,
+    "label_smoothing": 0.12
+  },
+  "elapsed_sec": 2902.9
+}

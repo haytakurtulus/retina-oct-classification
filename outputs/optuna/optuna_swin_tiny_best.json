@@ -1,0 +1,15 @@
+{
+  "study_name": "optuna_swin_tiny",
+  "model": "swin_tiny",
+  "backbone": null,
+  "n_trials_total": 20,
+  "best_trial_number": 0,
+  "best_val_non512_bal_macro_f1": 0.888,
+  "best_params": {
+    "lr": 6.677511008261826e-05,
+    "weight_decay": 0.0022648248189516837,
+    "dropout": 0.35,
+    "label_smoothing": 0.08
+  },
+  "elapsed_sec": 4829.5
+}

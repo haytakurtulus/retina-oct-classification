@@ -1,0 +1,37 @@
+{
+  "original_kaggle_fp32": {
+    "flags": "--no-amp (drop_last=False, freeze_bn=False)",
+    "val_non512_bal_macro_f1": 0.7638,
+    "max_val_loss": 1113.47,
+    "bn_recalibration_diagnostic_val_non512_bal_macro_f1": 0.8769,
+    "note": "Weights healthy; 3 deep BN layers had running_var ~3e-5 causing eval logits up to 172,248."
+  },
+  "attempt_1_drop_last_only_amp": {
+    "flags": "--drop-last (AMP=True, bs=32, grad_accum=2)",
+    "outcome": "FAILED_NAN_EPOCH_1_VAL",
+    "note": "Proves 2-sample trailing batch alone was NOT the sole cause; frozen-backbone BN stats still overflowed fp16 on Epoch 1."
+  },
+  "attempt_2_drop_last_freeze_bn_amp": {
+    "flags": "--drop-last --freeze-bn (AMP=True, bs=32, grad_accum=2)",
+    "phase1_head_val_losses": [
+      1.2541,
+      1.0664,
+      1.0826
+    ],
+    "outcome": "PHASE1_CURED_THEN_FAILED_NAN_EPOCH_4_FT",
+    "note": "Freezing backbone BN completely cured Phase 1 (val_loss 1.07 vs 83-173), but unfreezing upper MBConv blocks in Phase 2 still overflowed fp16."
+  },
+  "attempt_2b_drop_last_freeze_bn_fp32": {
+    "flags": "--drop-last --freeze-bn --no-amp (fp32, resumed from healthy Ep 3)",
+    "phase2_val_losses_ep9_to_ep13": [
+      866.01,
+      772.97,
+      910.12,
+      2330.85,
+      2181.58
+    ],
+    "peak_val_non512_bal_macro_f1": 0.7893,
+    "passed_bn_health_criteria": false,
+    "note": "Even in fp32 with --drop-last and --freeze-bn, unfrozen upper MBConv BN layers exploded (val_loss > 2000). Accordingly, efficientnet_b3 is flagged as BN-unstable and excluded from architectural ranking, with the BN-recalibration diagnostic (0.8769) reported transparently."
+  }
+}

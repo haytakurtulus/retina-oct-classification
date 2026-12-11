@@ -1,0 +1,15 @@
+{
+  "study_name": "optuna_scratch_dwcnn",
+  "model": "scratch_dwcnn",
+  "backbone": null,
+  "n_trials_total": 20,
+  "best_trial_number": 16,
+  "best_val_non512_bal_macro_f1": 0.8595,
+  "best_params": {
+    "lr": 0.002377702156552498,
+    "weight_decay": 6.372230488819101e-05,
+    "dropout": 0.2,
+    "label_smoothing": 0.04
+  },
+  "elapsed_sec": 2104.1
+}

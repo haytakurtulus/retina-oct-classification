@@ -1,0 +1,103 @@
+{
+  "per_run": {
+    "orig_convnext_tiny_v0_baseline_seed42": {
+      "model": "RetinaLayer-CDANN (v0_baseline)",
+      "DME": {
+        "val_probe_bal_acc": 0.4978,
+        "val_probe_roc_auc": 0.4227
+      },
+      "NORMAL": {
+        "val_probe_bal_acc": 0.5,
+        "val_probe_roc_auc": 0.5887
+      }
+    },
+    "orig_convnext_tiny_v2_msfpf_rlsa_seed42": {
+      "model": "RetinaLayer-CDANN (v2_msfpf_rlsa)",
+      "DME": {
+        "val_probe_bal_acc": 0.5203,
+        "val_probe_roc_auc": 0.4953
+      },
+      "NORMAL": {
+        "val_probe_bal_acc": 0.5005,
+        "val_probe_roc_auc": 0.5602
+      }
+    },
+    "orig_convnext_tiny_v2_msfpf_rlsa_seed123": {
+      "model": "RetinaLayer-CDANN (v2_msfpf_rlsa)",
+      "DME": {
+        "val_probe_bal_acc": 0.5184,
+        "val_probe_roc_auc": 0.5496
+      },
+      "NORMAL": {
+        "val_probe_bal_acc": 0.5,
+        "val_probe_roc_auc": 0.5432
+      }
+    },
+    "orig_convnext_tiny_v2_msfpf_rlsa_seed2026": {
+      "model": "RetinaLayer-CDANN (v2_msfpf_rlsa)",
+      "DME": {
+        "val_probe_bal_acc": 0.5109,
+        "val_probe_roc_auc": 0.4796
+      },
+      "NORMAL": {
+        "val_probe_bal_acc": 0.502,
+        "val_probe_roc_auc": 0.5544
+      }
+    },
+    "orig_convnext_tiny_v3_full_cdann_seed42": {
+      "model": "RetinaLayer-CDANN (v3_full_cdann)",
+      "DME": {
+        "val_probe_bal_acc": 0.5068,
+        "val_probe_roc_auc": 0.583
+      },
+      "NORMAL": {
+        "val_probe_bal_acc": 0.5007,
+        "val_probe_roc_auc": 0.5783
+      }
+    },
+    "orig_convnext_tiny_v3_full_cdann_seed123": {
+      "model": "RetinaLayer-CDANN (v3_full_cdann)",
+      "DME": {
+        "val_probe_bal_acc": 0.4995,
+        "val_probe_roc_auc": 0.4814
+      },
+      "NORMAL": {
+        "val_probe_bal_acc": 0.5007,
+        "val_probe_roc_auc": 0.579
+      }
+    },
+    "orig_convnext_tiny_v3_full_cdann_seed2026": {
+      "model": "RetinaLayer-CDANN (v3_full_cdann)",
+      "DME": {
+        "val_probe_bal_acc": 0.4957,
+        "val_probe_roc_auc": 0.5323
+      },
+      "NORMAL": {
+        "val_probe_bal_acc": 0.4997,
+        "val_probe_roc_auc": 0.5648
+      }
+    }
+  },
+  "summary": {
+    "v2_msfpf_rlsa": {
+      "DME_bal_acc_mean": 0.5165,
+      "DME_bal_acc_std": 0.005,
+      "DME_auc_mean": 0.5082,
+      "DME_auc_std": 0.0367,
+      "NORMAL_bal_acc_mean": 0.5008,
+      "NORMAL_bal_acc_std": 0.001,
+      "NORMAL_auc_mean": 0.5526,
+      "NORMAL_auc_std": 0.0086
+    },
+    "v3_full_cdann": {
+      "DME_bal_acc_mean": 0.5007,
+      "DME_bal_acc_std": 0.0056,
+      "DME_auc_mean": 0.5322,
+      "DME_auc_std": 0.0508,
+      "NORMAL_bal_acc_mean": 0.5004,
+      "NORMAL_bal_acc_std": 0.0006,
+      "NORMAL_auc_mean": 0.574,
+      "NORMAL_auc_std": 0.008
+    }
+  }
+}

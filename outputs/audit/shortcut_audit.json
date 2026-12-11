@@ -1,0 +1,283 @@
+{
+  "resolution_by_split_and_class": {
+    "train": {
+      "1024x496": {
+        "CNV": 68,
+        "DME": 11,
+        "DRUSEN": 4,
+        "NORMAL": 53
+      },
+      "1536x496": {
+        "CNV": 2155,
+        "DME": 213,
+        "DRUSEN": 233,
+        "NORMAL": 1690
+      },
+      "384x496": {
+        "CNV": 9,
+        "DME": 0,
+        "DRUSEN": 0,
+        "NORMAL": 1
+      },
+      "512x496": {
+        "CNV": 8179,
+        "DME": 791,
+        "DRUSEN": 1873,
+        "NORMAL": 8470
+      },
+      "512x512": {
+        "CNV": 0,
+        "DME": 4029,
+        "DRUSEN": 0,
+        "NORMAL": 4529
+      },
+      "768x496": {
+        "CNV": 4879,
+        "DME": 361,
+        "DRUSEN": 909,
+        "NORMAL": 4553
+      }
+    },
+    "val": {
+      "1024x496": {
+        "CNV": 20,
+        "DME": 0,
+        "DRUSEN": 3,
+        "NORMAL": 0
+      },
+      "1536x496": {
+        "CNV": 396,
+        "DME": 32,
+        "DRUSEN": 42,
+        "NORMAL": 230
+      },
+      "512x496": {
+        "CNV": 1676,
+        "DME": 87,
+        "DRUSEN": 326,
+        "NORMAL": 1275
+      },
+      "512x512": {
+        "CNV": 0,
+        "DME": 921,
+        "DRUSEN": 0,
+        "NORMAL": 712
+      },
+      "768x496": {
+        "CNV": 930,
+        "DME": 60,
+        "DRUSEN": 126,
+        "NORMAL": 774
+      }
+    },
+    "test": {
+      "1536x496": {
+        "CNV": 0,
+        "DME": 1,
+        "DRUSEN": 0,
+        "NORMAL": 0
+      },
+      "512x496": {
+        "CNV": 182,
+        "DME": 140,
+        "DRUSEN": 212,
+        "NORMAL": 235
+      },
+      "768x496": {
+        "CNV": 68,
+        "DME": 109,
+        "DRUSEN": 38,
+        "NORMAL": 15
+      }
+    }
+  },
+  "scanner_signature_512_vs_non512_in_train": {
+    "DME_512x512": {
+      "n": 4029,
+      "mean_px_avg": 49.84,
+      "std_px_avg": 50.94,
+      "white_frac_avg": 0.0448,
+      "white_frac_gt5pct_rate": 0.3045,
+      "black_frac_avg": 0.1093
+    },
+    "DME_non_512x512": {
+      "n": 1376,
+      "mean_px_avg": 54.0,
+      "std_px_avg": 54.79,
+      "white_frac_avg": 0.0602,
+      "white_frac_gt5pct_rate": 0.3648,
+      "black_frac_avg": 0.1213
+    },
+    "NORMAL_512x512": {
+      "n": 4529,
+      "mean_px_avg": 48.09,
+      "std_px_avg": 51.61,
+      "white_frac_avg": 0.0428,
+      "white_frac_gt5pct_rate": 0.2709,
+      "black_frac_avg": 0.1028
+    },
+    "NORMAL_non_512x512": {
+      "n": 14767,
+      "mean_px_avg": 46.06,
+      "std_px_avg": 50.13,
+      "white_frac_avg": 0.0364,
+      "white_frac_gt5pct_rate": 0.2348,
+      "black_frac_avg": 0.1248
+    }
+  },
+  "metadata_shortcut_baselines": {
+    "full_metadata_with_size": {
+      "logreg_balanced": {
+        "val_all": {
+          "n": 7610,
+          "accuracy": 0.3783,
+          "balanced_accuracy": 0.4756,
+          "macro_f1": 0.3631,
+          "per_class_f1": {
+            "CNV": 0.5561,
+            "DME": 0.6737,
+            "DRUSEN": 0.1379,
+            "NORMAL": 0.0848
+          }
+        },
+        "val_non512": {
+          "n": 5977,
+          "accuracy": 0.3276,
+          "balanced_accuracy": 0.2699,
+          "macro_f1": 0.2007,
+          "per_class_f1": {
+            "CNV": 0.5561,
+            "DME": 0.0,
+            "DRUSEN": 0.1379,
+            "NORMAL": 0.1087
+          }
+        }
+      },
+      "hgb_balanced": {
+        "val_all": {
+          "n": 7610,
+          "accuracy": 0.4581,
+          "balanced_accuracy": 0.4964,
+          "macro_f1": 0.4428,
+          "per_class_f1": {
+            "CNV": 0.5671,
+            "DME": 0.6667,
+            "DRUSEN": 0.1395,
+            "NORMAL": 0.398
+          }
+        },
+        "val_non512": {
+          "n": 5977,
+          "accuracy": 0.4208,
+          "balanced_accuracy": 0.3113,
+          "macro_f1": 0.2887,
+          "per_class_f1": {
+            "CNV": 0.5671,
+            "DME": 0.0095,
+            "DRUSEN": 0.1395,
+            "NORMAL": 0.4388
+          }
+        }
+      }
+    },
+    "intensity_border_only_no_size": {
+      "logreg_balanced": {
+        "val_all": {
+          "n": 7610,
+          "accuracy": 0.4332,
+          "balanced_accuracy": 0.3251,
+          "macro_f1": 0.3189,
+          "per_class_f1": {
+            "CNV": 0.4949,
+            "DME": 0.2279,
+            "DRUSEN": 0.0352,
+            "NORMAL": 0.5178
+          }
+        },
+        "val_non512": {
+          "n": 5977,
+          "accuracy": 0.4348,
+          "balanced_accuracy": 0.2912,
+          "macro_f1": 0.2784,
+          "per_class_f1": {
+            "CNV": 0.5206,
+            "DME": 0.0438,
+            "DRUSEN": 0.038,
+            "NORMAL": 0.5113
+          }
+        }
+      },
+      "hgb_balanced": {
+        "val_all": {
+          "n": 7610,
+          "accuracy": 0.4063,
+          "balanced_accuracy": 0.3753,
+          "macro_f1": 0.3546,
+          "per_class_f1": {
+            "CNV": 0.4633,
+            "DME": 0.3455,
+            "DRUSEN": 0.1012,
+            "NORMAL": 0.5084
+          }
+        },
+        "val_non512": {
+          "n": 5977,
+          "accuracy": 0.389,
+          "balanced_accuracy": 0.327,
+          "macro_f1": 0.2945,
+          "per_class_f1": {
+            "CNV": 0.4746,
+            "DME": 0.0731,
+            "DRUSEN": 0.115,
+            "NORMAL": 0.5153
+          }
+        }
+      }
+    }
+  },
+  "official_test_md5_label_conflicts_count": 6,
+  "official_test_md5_label_conflicts": [
+    {
+      "test_rel_path": "test/DRUSEN/DRUSEN-349021-2.jpeg",
+      "test_patient_id": "349021",
+      "test_label": "DRUSEN",
+      "official_train_md5_labels": "CNV,DRUSEN",
+      "md5": "21d9e6ba09ced03fcdebca52f628eaf3"
+    },
+    {
+      "test_rel_path": "test/DRUSEN/DRUSEN-5477211-1.jpeg",
+      "test_patient_id": "5477211",
+      "test_label": "DRUSEN",
+      "official_train_md5_labels": "CNV,DRUSEN",
+      "md5": "ebc5dc68075c1719a5973ca599049f54"
+    },
+    {
+      "test_rel_path": "test/DRUSEN/DRUSEN-5477211-2.jpeg",
+      "test_patient_id": "5477211",
+      "test_label": "DRUSEN",
+      "official_train_md5_labels": "CNV,DRUSEN",
+      "md5": "51b01471fda5db270e80adbea82f4973"
+    },
+    {
+      "test_rel_path": "test/DRUSEN/DRUSEN-7710023-1.jpeg",
+      "test_patient_id": "7710023",
+      "test_label": "DRUSEN",
+      "official_train_md5_labels": "CNV,DRUSEN",
+      "md5": "19f622a88207f44e061a1f63af38d7a3"
+    },
+    {
+      "test_rel_path": "test/DRUSEN/DRUSEN-781814-1.jpeg",
+      "test_patient_id": "781814",
+      "test_label": "DRUSEN",
+      "official_train_md5_labels": "CNV,DRUSEN",
+      "md5": "6e344c3a9daa788f848c7fa252363dfa"
+    },
+    {
+      "test_rel_path": "test/DRUSEN/DRUSEN-9894035-2.jpeg",
+      "test_patient_id": "9894035",
+      "test_label": "DRUSEN",
+      "official_train_md5_labels": "CNV,DRUSEN",
+      "md5": "7e71996b28499ed9c50159260ca348b4"
+    }
+  ]
+}

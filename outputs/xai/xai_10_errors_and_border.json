@@ -1,0 +1,139 @@
+{
+  "border_and_padding_audit": {
+    "n_test_images": 21,
+    "orig_v2_gradcam_mean": {
+      "border10_mass_pct": 29.91,
+      "interior80_mass_pct": 70.09,
+      "white_pad_mass_pct": 4.67,
+      "white_pad_area_pct": 2.77,
+      "y_center_frac": 0.5
+    },
+    "orig_v2_integrated_gradients_mean": {
+      "border10_mass_pct": 14.11,
+      "interior80_mass_pct": 85.89,
+      "white_pad_mass_pct": 0.37,
+      "white_pad_area_pct": 2.77,
+      "y_center_frac": 0.48
+    },
+    "tuned_convnext_gradcam_mean": {
+      "border10_mass_pct": 2.61,
+      "interior80_mass_pct": 97.39,
+      "white_pad_mass_pct": 0.0,
+      "white_pad_area_pct": 2.77,
+      "y_center_frac": 0.49
+    },
+    "uniform_baseline_border10_area_pct": 36.0
+  },
+  "genuine_10_errors": [
+    {
+      "split": "Test",
+      "filename": "CNV-417468-1.jpeg",
+      "true_class": "CNV",
+      "pred_class": "DME",
+      "confidence": 0.5355,
+      "gradcam_border10_pct": 27.09,
+      "gradcam_white_pad_pct": 1.56,
+      "ig_border10_pct": 10.82,
+      "ig_y_center": 0.606
+    },
+    {
+      "split": "Test",
+      "filename": "CNV-4283050-1.jpeg",
+      "true_class": "CNV",
+      "pred_class": "DME",
+      "confidence": 0.5353,
+      "gradcam_border10_pct": 16.43,
+      "gradcam_white_pad_pct": 1.88,
+      "ig_border10_pct": 18.95,
+      "ig_y_center": 0.516
+    },
+    {
+      "split": "Test",
+      "filename": "DRUSEN-1173253-1.jpeg",
+      "true_class": "DRUSEN",
+      "pred_class": "CNV",
+      "confidence": 0.6251,
+      "gradcam_border10_pct": 1.03,
+      "gradcam_white_pad_pct": 0.03,
+      "ig_border10_pct": 6.96,
+      "ig_y_center": 0.444
+    },
+    {
+      "split": "Test",
+      "filename": "DRUSEN-8870525-2.jpeg",
+      "true_class": "DRUSEN",
+      "pred_class": "CNV",
+      "confidence": 0.6827,
+      "gradcam_border10_pct": 14.13,
+      "gradcam_white_pad_pct": 0.01,
+      "ig_border10_pct": 7.74,
+      "ig_y_center": 0.436
+    },
+    {
+      "split": "Test",
+      "filename": "DRUSEN-9894035-2.jpeg",
+      "true_class": "DRUSEN",
+      "pred_class": "CNV",
+      "confidence": 0.4915,
+      "gradcam_border10_pct": 4.98,
+      "gradcam_white_pad_pct": 0.0,
+      "ig_border10_pct": 7.62,
+      "ig_y_center": 0.455
+    },
+    {
+      "split": "Test",
+      "filename": "NORMAL-2182640-1.jpeg",
+      "true_class": "NORMAL",
+      "pred_class": "DRUSEN",
+      "confidence": 0.6633,
+      "gradcam_border10_pct": 71.68,
+      "gradcam_white_pad_pct": 5.79,
+      "ig_border10_pct": 6.44,
+      "ig_y_center": 0.633
+    },
+    {
+      "split": "Test",
+      "filename": "NORMAL-2424949-1.jpeg",
+      "true_class": "NORMAL",
+      "pred_class": "DRUSEN",
+      "confidence": 0.4827,
+      "gradcam_border10_pct": 3.31,
+      "gradcam_white_pad_pct": 0.0,
+      "ig_border10_pct": 4.4,
+      "ig_y_center": 0.49
+    },
+    {
+      "split": "Val",
+      "filename": "CNV-3715091-39.jpeg",
+      "true_class": "CNV",
+      "pred_class": "DRUSEN",
+      "confidence": 0.9769,
+      "gradcam_border10_pct": 69.37,
+      "gradcam_white_pad_pct": 15.52,
+      "ig_border10_pct": 21.58,
+      "ig_y_center": 0.746
+    },
+    {
+      "split": "Val",
+      "filename": "DME-8734429-5.jpeg",
+      "true_class": "DME",
+      "pred_class": "CNV",
+      "confidence": 0.7463,
+      "gradcam_border10_pct": 30.44,
+      "gradcam_white_pad_pct": 49.58,
+      "ig_border10_pct": 13.39,
+      "ig_y_center": 0.692
+    },
+    {
+      "split": "Val",
+      "filename": "DRUSEN-1169820-29.jpeg",
+      "true_class": "DRUSEN",
+      "pred_class": "CNV",
+      "confidence": 0.7986,
+      "gradcam_border10_pct": 50.33,
+      "gradcam_white_pad_pct": 10.66,
+      "ig_border10_pct": 7.2,
+      "ig_y_center": 0.488
+    }
+  ]
+}

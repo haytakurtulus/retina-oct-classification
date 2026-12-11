@@ -1,0 +1,156 @@
+{
+  "protocol": "Option A — Clean Patient- & Near-Duplicate-Disjoint Train/Val, Preserved Official Test",
+  "seed": 42,
+  "split_method": "StratifiedGroupKFold(n_splits=7, shuffle=True, random_state=42), fold 0 as val",
+  "realized_val_percentage_of_clean_pool": 15.03,
+  "cross_split_phash_exclusion_threshold": 4,
+  "intra_pool_phash_grouping_threshold": 2,
+  "cleaning_funnel": {
+    "0_official_train_start": {
+      "images": 83484,
+      "patients": 4590
+    },
+    "1_after_test_patient_removal": {
+      "images": 53822,
+      "patients": 4024,
+      "removed_images": 29662,
+      "removed_patients": 566
+    },
+    "2_after_cross_phash_removal": {
+      "images": 53680,
+      "patients": 4022,
+      "removed_images": 142,
+      "threshold_hamming": 4
+    },
+    "3_after_md5_label_conflict_removal": {
+      "images": 53434,
+      "patients": 4021,
+      "removed_images": 246,
+      "conflicting_md5_hashes": 118
+    },
+    "4_after_exact_md5_dedup": {
+      "images": 50620,
+      "patients": 4021,
+      "removed_images": 2814
+    }
+  },
+  "md5_label_conflict_pairs_breakdown": {
+    "CNV vs DRUSEN": 82,
+    "CNV vs DME": 21,
+    "DME vs NORMAL": 8,
+    "DRUSEN vs NORMAL": 6,
+    "CNV vs NORMAL": 1
+  },
+  "zero_leakage_verification": {
+    "patient_overlap_train_val": 0,
+    "patient_overlap_train_test": 0,
+    "patient_overlap_val_test": 0,
+    "md5_overlap_any_pair": 0,
+    "exact_phash_overlap_any_pair": 0,
+    "min_phash_hamming_train_val": 4,
+    "min_phash_hamming_train_test": 6,
+    "min_phash_hamming_val_test": 6
+  },
+  "train_only_pixel_stats_0_1": {
+    "mean": 0.18256,
+    "std": 0.215768
+  },
+  "splits": {
+    "train": {
+      "total_images": 43010,
+      "unique_patients": 3461,
+      "unique_split_groups": 3222,
+      "class_counts": {
+        "CNV": 15290,
+        "DME": 5405,
+        "DRUSEN": 3019,
+        "NORMAL": 19296
+      },
+      "class_percentages": {
+        "CNV": 35.55,
+        "DME": 12.57,
+        "DRUSEN": 7.02,
+        "NORMAL": 44.86
+      },
+      "class_unique_patients": {
+        "CNV": 509,
+        "DME": 480,
+        "DRUSEN": 445,
+        "NORMAL": 2673
+      },
+      "imbalance_ratio": 6.3915
+    },
+    "val": {
+      "total_images": 7610,
+      "unique_patients": 560,
+      "unique_split_groups": 521,
+      "class_counts": {
+        "CNV": 3022,
+        "DME": 1100,
+        "DRUSEN": 497,
+        "NORMAL": 2991
+      },
+      "class_percentages": {
+        "CNV": 39.71,
+        "DME": 14.45,
+        "DRUSEN": 6.53,
+        "NORMAL": 39.3
+      },
+      "class_unique_patients": {
+        "CNV": 89,
+        "DME": 88,
+        "DRUSEN": 67,
+        "NORMAL": 427
+      },
+      "imbalance_ratio": 6.0805
+    },
+    "test": {
+      "total_images": 1000,
+      "unique_patients": 633,
+      "unique_split_groups": 633,
+      "class_counts": {
+        "CNV": 250,
+        "DME": 250,
+        "DRUSEN": 250,
+        "NORMAL": 250
+      },
+      "class_percentages": {
+        "CNV": 25.0,
+        "DME": 25.0,
+        "DRUSEN": 25.0,
+        "NORMAL": 25.0
+      },
+      "class_unique_patients": {
+        "CNV": 129,
+        "DME": 166,
+        "DRUSEN": 142,
+        "NORMAL": 220
+      },
+      "imbalance_ratio": 1.0
+    },
+    "optuna_train_subset": {
+      "total_images": 9090,
+      "unique_patients": 824,
+      "unique_split_groups": 795,
+      "class_counts": {
+        "CNV": 2563,
+        "DME": 1334,
+        "DRUSEN": 880,
+        "NORMAL": 4313
+      },
+      "class_percentages": {
+        "CNV": 28.2,
+        "DME": 14.68,
+        "DRUSEN": 9.68,
+        "NORMAL": 47.45
+      },
+      "class_unique_patients": {
+        "CNV": 123,
+        "DME": 129,
+        "DRUSEN": 112,
+        "NORMAL": 628
+      },
+      "imbalance_ratio": 4.9011
+    }
+  }
+}

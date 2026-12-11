@@ -1,0 +1,16 @@
+{
+  "study_name": "optuna_retinalayer_cdann_convnext_tiny",
+  "model": "retinalayer_cdann",
+  "backbone": "convnext_tiny",
+  "n_trials_total": 20,
+  "best_trial_number": 17,
+  "best_val_non512_bal_macro_f1": 0.8933,
+  "best_params": {
+    "lr": 0.00019280945167416715,
+    "weight_decay": 0.0006405482325253207,
+    "dropout": 0.1,
+    "label_smoothing": 0.12,
+    "lambda_max": 0.3
+  },
+  "elapsed_sec": 2798.6
+}

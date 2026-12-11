@@ -1,0 +1,164 @@
+{
+  "dataset": "VS02 Kermany Retina OCT (OCT2017)",
+  "data_root": "Dataset\\OCT2017",
+  "top_level_entries": [
+    "test",
+    "train"
+  ],
+  "stray_entries": [],
+  "total_files_scanned": 84484,
+  "valid_images": 84484,
+  "invalid_files": 0,
+  "invalid_error_counts": {},
+  "splits": {
+    "test": {
+      "total_images": 1000,
+      "unique_patients": 633,
+      "class_counts": {
+        "CNV": 250,
+        "DME": 250,
+        "DRUSEN": 250,
+        "NORMAL": 250
+      },
+      "class_unique_patients": {
+        "CNV": 129,
+        "DME": 166,
+        "DRUSEN": 142,
+        "NORMAL": 220
+      },
+      "imbalance_ratio": 1.0,
+      "requires_imbalance_handling": false
+    },
+    "train": {
+      "total_images": 83484,
+      "unique_patients": 4590,
+      "class_counts": {
+        "CNV": 37205,
+        "DME": 11348,
+        "DRUSEN": 8616,
+        "NORMAL": 26315
+      },
+      "class_unique_patients": {
+        "CNV": 791,
+        "DME": 709,
+        "DRUSEN": 713,
+        "NORMAL": 3407
+      },
+      "imbalance_ratio": 4.3181,
+      "requires_imbalance_handling": true
+    }
+  },
+  "patient_audit": {
+    "unmatched_filenames": 0,
+    "filename_class_prefix_mismatches": 0,
+    "train_unique_patients": 4590,
+    "test_unique_patients": 633,
+    "train_test_patient_overlap_count": 566,
+    "train_test_overlap_patient_ids": [
+      "1016042",
+      "1017237",
+      "101880",
+      "1025847",
+      "103044",
+      "1038998",
+      "1042462",
+      "1058176",
+      "1063128",
+      "1073137",
+      "1081406",
+      "1083159",
+      "1083927",
+      "1112835",
+      "112928",
+      "1130960",
+      "1131664",
+      "1136126",
+      "1173253",
+      "1177084",
+      "1188386",
+      "1193659",
+      "119840",
+      "1219727",
+      "1225603",
+      "1237848",
+      "1246453",
+      "12494",
+      "1260317",
+      "1290410",
+      "1305450",
+      "133321",
+      "137351",
+      "138971",
+      "1415351",
+      "1487749",
+      "15208",
+      "15307",
+      "1530990",
+      "153950",
+      "154835",
+      "163081",
+      "1632795",
+      "1641792",
+      "1699976",
+      "1704482",
+      "172472",
+      "1730592",
+      "1731375",
+      "1746717"
+    ],
+    "train_test_overlap_train_images": 29662,
+    "train_test_overlap_test_images": 914,
+    "train_multiclass_patients": 871,
+    "test_multiclass_patients": 24
+  },
+  "duplicate_audit": {
+    "phash_method": "64-bit 2D-DCT pHash (32x32 -> 8x8 low-freq, AC median threshold)",
+    "phash_hamming_threshold": 4,
+    "exact_md5_intra_train_excess_files": 6987,
+    "exact_md5_intra_test_excess_files": 0,
+    "exact_md5_cross_split_unique_hashes": 595,
+    "cross_split_phash_pairs_cumulative": {
+      "0": 907,
+      "2": 996,
+      "4": 1320,
+      "6": 3137
+    },
+    "cross_split_unique_test_imgs_le_threshold": 801,
+    "intra_train_phash_pairs_cumulative": {
+      "0": 9221,
+      "2": 12113,
+      "4": 27139
+    },
+    "intra_train_diff_patient_pairs_le_threshold": 10918,
+    "intra_train_diff_label_pairs_le_threshold": 6680
+  },
+  "geometry_and_quality": {
+    "modes": {
+      "L": 84484
+    },
+    "width_min_median_max": [
+      384,
+      512,
+      1536
+    ],
+    "height_min_median_max": [
+      496,
+      496,
+      512
+    ],
+    "top_10_resolutions": {
+      "512x496": 38661,
+      "768x496": 21715,
+      "512x512": 15456,
+      "1536x496": 8362,
+      "1024x496": 274,
+      "384x496": 16
+    },
+    "high_white_border_gt10pct": 11517,
+    "high_white_border_gt25pct": 1875,
+    "low_contrast_std_lt15": 7,
+    "mean_px_overall": 49.317,
+    "std_px_overall": 51.326
+  },
+  "elapsed_seconds": 72.3
+}
