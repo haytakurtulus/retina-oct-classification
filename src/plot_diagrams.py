@@ -1,7 +1,7 @@
 """
-Generate Mandatory 300 dpi Scientific Diagrams:
-1. `outputs/figures/fig00_project_workflow.png` — End-to-End Project Pipeline Flowchart.
-2. `outputs/figures/fig00b_retinalayer_cdann_arch.png` — RetinaLayer-CDANN Architecture Block Diagram
+Generate 300 dpi Scientific Diagrams:
+1. `outputs/figures/fig00_project_workflow.png` — End-to-End Leakage-Free Experimental Workflow.
+2. `outputs/figures/fig00b_retinalayer_cdann_arch.png` — RetinaLayer-Net Architecture Block Diagram
    showing exact layer types, tensor shapes, connections, and verified parameter counts.
 """
 
@@ -49,17 +49,17 @@ def make_workflow_diagram(out_path: Path) -> None:
     ax.set_ylim(0, 6.2)
     ax.axis("off")
 
-    ax.text(7.25, 5.88, "VS02 Kermany Retina OCT — Uçtan Uca Deneysel Çalışma Akışı", ha="center", va="center", fontsize=13, fontweight="bold", color="#111111")
+    ax.text(7.25, 5.88, "Kermany Retina OCT — Leakage-Free Experimental Workflow", ha="center", va="center", fontsize=13, fontweight="bold", color="#111111")
 
-    # Row 1 (Stages 1 -> 4)
+    # Row 1 (Stages 1 -> 5)
     y1 = 3.7
     h = 1.65
     w = 2.45
-    draw_box(ax, 0.3, y1, w, h, "1. Veri Denetimi\n84.484 OCT | 0 bozuk\n566 ortak hasta & %59.5 MD5\n118 çelişkili etiket, 512×512 kısayol", fc="#e3f2fd", ec="#1565c0")
-    draw_box(ax, 3.15, y1, w, h, "2. Sızıntısız Bölme & Artırma\nTemiz havuz: 50.620 (4.021 hasta)\nUnion-Find (hasta + pHash≤2)\nTrain 43.010 | Val 7.610 | Test 1.000", fc="#e8f5e9", ec="#2e7d32")
-    draw_box(ax, 6.0, y1, w, h, "3. Başlangıç & Kısayol\nMeta-öznitelik kısayol testi\nHOG + Linear SVM (43k tam)\nDengeli vs Dengesiz (+12.1p)", fc="#fff8e1", ec="#ef6c00")
-    draw_box(ax, 8.85, y1, w, h, "4. 10 Temel Sinir Ağı\n2 Sıfırdan + 7 Transfer + 1 Swin\nAMP fp16 | 2 aşamalı FT\nSeçim: val_non512 BalMacroF1", fc="#f3e5f5", ec="#6a1b9a")
-    draw_box(ax, 11.7, y1, w, h, "5. Optuna Optimizasyon\nEn iyi 3 + Özgün (4 × 20 deneme)\n%25 hasta-gruplu alt küme\nMedianPruner | Tam train eğitimi", fc="#fce4ec", ec="#ad1457")
+    draw_box(ax, 0.3, y1, w, h, "1. Data Audit\n84,484 OCT | 0 corrupt\n566 shared patients & 59.5% MD5\n225 label conflicts, 512×512 shortcut", fc="#e3f2fd", ec="#1565c0")
+    draw_box(ax, 3.15, y1, w, h, "2. Leakage-Free Splits\nClean pool: 50,620 (4,021 patients)\nUnion-Find (patient + pHash≤2)\nTrain 43,010 | Val 7,610 | Test 1,000", fc="#e8f5e9", ec="#2e7d32")
+    draw_box(ax, 6.0, y1, w, h, "3. Baselines & Shortcut Check\nMetadata-only shortcut probe\nHOG + Linear SVM (full 43k train)\nBalanced vs Unbalanced (+12.1 pts)", fc="#fff8e1", ec="#ef6c00")
+    draw_box(ax, 8.85, y1, w, h, "4. 10 Core Neural Models\n2 Scratch + 7 Transfer + 1 Swin\nAMP fp16 | 2-stage fine-tuning\nSelection: val_non512 BalMacroF1", fc="#f3e5f5", ec="#6a1b9a")
+    draw_box(ax, 11.7, y1, w, h, "5. Optuna HPO\nTop 3 + Custom (4 × 20 trials)\n~21% patient subset (9,090 imgs)\nMedianPruner | Full train retrain", fc="#fce4ec", ec="#ad1457")
 
     for x0 in [2.75, 5.6, 8.45, 11.3]:
         draw_arrow(ax, x0, y1 + h / 2, x0 + 0.4, y1 + h / 2)
@@ -67,12 +67,12 @@ def make_workflow_diagram(out_path: Path) -> None:
     # Connector from Stage 5 down to Stage 6
     draw_arrow(ax, 12.92, y1, 12.92, 2.75)
 
-    # Row 2 (Stages 6 -> 9 right-to-left or left-to-right cleanly)
+    # Row 2 (Stages 6 -> 9)
     y2 = 0.85
-    draw_box(ax, 11.0, y2, 3.15, 1.85, "6. Özgün & Hibrit Model\nRetinaLayer-Net (v0→v3)\nMS-FPF + RLSA (Final v2)\n3-Tohum Ablasyon + 3-Aile Hibrit", fc="#fff3e0", ec="#d84315", lw=2.0)
-    draw_box(ax, 7.35, y2, 3.15, 1.85, "7. Tek Seferlik Test & İstatistik\nResmî Test (n=1.000 & n=994)\n1000 Bootstrap %95 GA, McNemar\nTemp. Scaling (ECE/Brier), Gecikme", fc="#e0f2f1", ec="#00695c", lw=2.0)
-    draw_box(ax, 3.7, y2, 3.15, 1.85, "8. XAI & 2 Zorlayıcı Görev\nGrad-CAM + Integrated Gradients\nRastgeleleştirme + Silme Eğrisi\n4 OCT Bozulma × 3 + Seçici Tahmin", fc="#ede7f6", ec="#4527a0")
-    draw_box(ax, 0.3, y2, 2.9, 1.85, "9. Teslim & Raporlama\nCPU predict.py (tek görüntü)\nresults.csv + 300 dpi şekiller\n15–25s Bilimsel .docx Makale", fc="#eceff1", ec="#37474f")
+    draw_box(ax, 11.0, y2, 3.15, 1.85, "6. Custom & Hybrid Models\nRetinaLayer-Net (v0→v3)\nMS-FPF + RLSA (Final v2)\n3-Seed Ablation + 3-Family Hybrid", fc="#fff3e0", ec="#d84315", lw=2.0)
+    draw_box(ax, 7.35, y2, 3.15, 1.85, "7. Single-Shot Test & Stats\nOfficial Test (n=1,000 & n=994)\n1,000-Bootstrap 95% CI, McNemar\nTemp. Scaling (ECE/Brier), Latency", fc="#e0f2f1", ec="#00695c", lw=2.0)
+    draw_box(ax, 3.7, y2, 3.15, 1.85, "8. XAI & Robustness Tasks\nGrad-CAM + Integrated Gradients\nRandomization + Deletion Curve\n4 OCT Corruptions × 3 + Risk-Cov", fc="#ede7f6", ec="#4527a0")
+    draw_box(ax, 0.3, y2, 2.9, 1.85, "9. Outputs & Inference\nStandalone CPU predict.py\nresults.csv + 300 dpi figures\nExecuted End-to-End Notebook", fc="#eceff1", ec="#37474f")
 
     draw_arrow(ax, 11.0, y2 + 0.92, 10.5, y2 + 0.92)
     draw_arrow(ax, 7.35, y2 + 0.92, 6.85, y2 + 0.92)
@@ -81,7 +81,7 @@ def make_workflow_diagram(out_path: Path) -> None:
     # Strict Test Isolation Banner
     ax.text(
         7.25, 0.28,
-        "SIZINTI YASAĞI: Aşama 1–6 boyunca resmî Test kümesine (n=1.000) HİÇ dokunulmaz; tüm seçimler yalnızca val_non512 ile yapılır.",
+        "STRICT TEST ISOLATION: Official Test set (n=1,000) is NEVER touched in Stages 1–6; all selections use val_non512 only.",
         ha="center", va="center", fontsize=8.8, fontweight="bold", color="#b71c1c",
         bbox=dict(boxstyle="round,pad=0.35", fc="#ffebee", ec="#c62828", lw=1.2),
     )
@@ -99,26 +99,26 @@ def make_architecture_diagram(out_path: Path) -> None:
 
     ax.text(
         7.5, 7.25,
-        "Özgün Mimari Blok Şeması: RetinaLayer-Net (v2 Final | ConvNeXt-Tiny Omurga | Çıkarım: 28.912.230 Parametre)",
-        ha="center", va="center", fontsize=12.5, fontweight="bold", color="#111111",
+        "Custom Architecture Block Diagram: RetinaLayer-Net (v2 Final | ConvNeXt-Tiny Backbone | Inference: 28,912,230 Params)",
+        ha="center", va="center", fontsize=12.2, fontweight="bold", color="#111111",
     )
 
     # Input
-    draw_box(ax, 0.25, 3.2, 1.75, 1.35, "OCT Giriş\n3×224×224\n(Gri→3 kanal\nImageNet norm.)", fc="#e3f2fd", ec="#1565c0")
+    draw_box(ax, 0.25, 3.2, 1.75, 1.35, "OCT Input\n3×224×224\n(Gray→3 ch\nImageNet norm.)", fc="#e3f2fd", ec="#1565c0")
 
     # Backbone Stages
-    draw_box(ax, 2.4, 3.05, 2.25, 1.65, "ConvNeXt-Tiny Omurga\nStage 0–1 (Dondurulmuş)\nStage 2–3 (Fine-Tune)\n27.82M param", fc="#f3e5f5", ec="#6a1b9a")
+    draw_box(ax, 2.4, 3.05, 2.25, 1.65, "ConvNeXt-Tiny Backbone\nStages 0–1 (Frozen)\nStages 2–3 (Fine-Tuned)\n27.82M params", fc="#f3e5f5", ec="#6a1b9a")
     draw_arrow(ax, 2.0, 3.88, 2.4, 3.88)
 
     # Upper branch: Mid-scale (Stage 2: 384x14x14)
-    draw_box(ax, 5.25, 4.75, 1.95, 1.2, "1×1 Projeksiyon\n(Orta Ölçek)\n384→256 | 14×14\n98.8K param", fc="#e8f5e9", ec="#2e7d32")
-    draw_box(ax, 7.6, 4.75, 2.25, 1.2, "RLSA (Bileşen 2)\n1×7 Yatay + 7×1 Dikey\n+ Satır Dikkat Kapısı\n256×14×14 | 201K param", fc="#fff3e0", ec="#e65100", lw=1.9)
-    draw_box(ax, 10.25, 4.75, 1.75, 1.2, "Kapılı Odak-Tepe\nHavuzlama (MS-FPF)\nα·GMP + (1−α)·GAP\n(B, 256) | 131K", fc="#e1f5fe", ec="#0277bd", lw=1.9)
+    draw_box(ax, 5.25, 4.75, 1.95, 1.2, "1×1 Projection\n(Mid-Scale)\n384→256 | 14×14\n98.8K params", fc="#e8f5e9", ec="#2e7d32")
+    draw_box(ax, 7.6, 4.75, 2.25, 1.2, "RLSA (Module 2)\n1×7 Horiz. + 7×1 Vert.\n+ Row Attention Gate\n256×14×14 | 201K params", fc="#fff3e0", ec="#e65100", lw=1.9)
+    draw_box(ax, 10.25, 4.75, 1.75, 1.2, "Gated Focal-Peak\nPooling (MS-FPF)\nα·GMP + (1−α)·GAP\n(B, 256) | 131K", fc="#e1f5fe", ec="#0277bd", lw=1.9)
 
     # Lower branch: Deep-scale (Stage 3: 768x7x7)
-    draw_box(ax, 5.25, 2.15, 1.95, 1.2, "1×1 Projeksiyon\n(Derin Ölçek)\n768→256 | 7×7\n197.1K param", fc="#e8f5e9", ec="#2e7d32")
-    draw_box(ax, 7.6, 2.15, 2.25, 1.2, "RLSA (Bileşen 2)\n1×7 Yatay + 7×1 Dikey\n+ Satır Dikkat Kapısı\n256×7×7 | 201K param", fc="#fff3e0", ec="#e65100", lw=1.9)
-    draw_box(ax, 10.25, 2.15, 1.75, 1.2, "Kapılı Odak-Tepe\nHavuzlama (MS-FPF)\nα·GMP + (1−α)·GAP\n(B, 256) | 131K", fc="#e1f5fe", ec="#0277bd", lw=1.9)
+    draw_box(ax, 5.25, 2.15, 1.95, 1.2, "1×1 Projection\n(Deep-Scale)\n768→256 | 7×7\n197.1K params", fc="#e8f5e9", ec="#2e7d32")
+    draw_box(ax, 7.6, 2.15, 2.25, 1.2, "RLSA (Module 2)\n1×7 Horiz. + 7×1 Vert.\n+ Row Attention Gate\n256×7×7 | 201K params", fc="#fff3e0", ec="#e65100", lw=1.9)
+    draw_box(ax, 10.25, 2.15, 1.75, 1.2, "Gated Focal-Peak\nPooling (MS-FPF)\nα·GMP + (1−α)·GAP\n(B, 256) | 131K", fc="#e1f5fe", ec="#0277bd", lw=1.9)
 
     # Arrows from backbone to mid/deep branches
     draw_arrow(ax, 4.65, 4.3, 5.25, 5.35, label="384×14×14", lx=4.72, ly=5.15)
@@ -129,17 +129,17 @@ def make_architecture_diagram(out_path: Path) -> None:
     draw_arrow(ax, 9.85, 2.75, 10.25, 2.75)
 
     # Fusion node
-    draw_box(ax, 12.45, 3.35, 2.3, 1.4, "Çok Ölçekli Füzyon\nConcat(512) → Linear(256)\nLayerNorm + SiLU\n131.8K param", fc="#e8eaf6", ec="#283593", lw=1.9)
+    draw_box(ax, 12.45, 3.35, 2.3, 1.4, "Multi-Scale Fusion\nConcat(512) → Linear(256)\nLayerNorm + SiLU\n131.8K params", fc="#e8eaf6", ec="#283593", lw=1.9)
     draw_arrow(ax, 12.0, 5.35, 12.45, 4.35)
     draw_arrow(ax, 12.0, 2.75, 12.45, 3.75)
 
     # Primary Classifier Head (Top right)
-    draw_box(ax, 12.45, 5.35, 2.3, 1.25, "Hastalık Sınıflandırıcı\nDropout(0.10) → Linear(4)\nCNV | DME | DRUSEN | NORM\n1.0K param", fc="#e0f2f1", ec="#00695c", lw=2.0)
+    draw_box(ax, 12.45, 5.35, 2.3, 1.25, "Disease Classifier\nDropout(0.10) → Linear(4)\nCNV | DME | DRUSEN | NORM\n1.0K params", fc="#e0f2f1", ec="#00695c", lw=2.0)
     draw_arrow(ax, 13.6, 4.75, 13.6, 5.35, label="e ∈ R^256", lx=14.22, ly=5.05)
 
-    # Training-Only CDANN Branch (Bottom right, dashed border!)
-    draw_box(ax, 6.2, 0.35, 3.1, 1.2, "GRL (Deneysel v3 — CDANN)\nİleri: I(e) | Geri: −λ(p)·∇\nλ(p) = λ_max·(2/(1+e^-10p)−1)\nVal ablasyonu sonrası v2'de kapalı", fc="#ffebee", ec="#c62828", lw=1.8, ls="--")
-    draw_box(ax, 9.85, 0.35, 4.9, 1.2, "Sınıf-Koşullu İkili Alan Başlıkları (512×512 vs Diğer)\nHead_DME (256→64→1) + Head_NORMAL (256→64→1)\nSınıf Ağırlıklı BCE | 33.0K param (Çıkarımda 0 param / 0 ms)", fc="#ffebee", ec="#c62828", lw=1.8, ls="--")
+    # Training-Only CDANN Branch (Bottom right, dashed border)
+    draw_box(ax, 6.2, 0.35, 3.1, 1.2, "GRL (Experimental v3 — CDANN)\nFwd: I(e) | Bwd: −λ(p)·∇\nλ(p) = λ_max·(2/(1+e^-10p)−1)\nDisabled in v2 after val ablation", fc="#ffebee", ec="#c62828", lw=1.8, ls="--")
+    draw_box(ax, 9.85, 0.35, 4.9, 1.2, "Class-Conditional Domain Heads (512×512 vs Other)\nHead_DME (256→64→1) + Head_NORMAL (256→64→1)\nClass-Weighted BCE | 33.0K params (0 params / 0 ms at inference)", fc="#ffebee", ec="#c62828", lw=1.8, ls="--")
 
     draw_arrow(ax, 13.6, 3.35, 13.6, 1.8, color="#c62828", ls="--")
     ax.plot([13.6, 7.75], [1.8, 1.8], color="#c62828", linestyle="--", linewidth=1.5)
@@ -149,10 +149,10 @@ def make_architecture_diagram(out_path: Path) -> None:
     # Legend / summary note bottom-left
     ax.text(
         0.3, 0.95,
-        "Özgün Bileşen Özeti (+3.2% ek çıkarım parametresi):\n"
-        "• Bileşen 1 (MS-FPF): Orta (14×14) + Derin (7×7) kapılı Avg+Max odak-tepe havuzlama\n"
-        "• Bileşen 2 (RLSA): Yatay (1×7) + Dikey (7×1) şerit konvolüsyon + satır dikkat kapısı\n"
-        "• Bileşen 3 (Deneysel v3 CDANN): Yalnızca eğitimde aktif GRL; format probe sonrası v2'de devre dışı",
+        "Custom Module Summary (+3.2% inference params over v0):\n"
+        "• Module 1 (MS-FPF): Mid (14×14) + Deep (7×7) gated Avg+Max focal-peak pooling\n"
+        "• Module 2 (RLSA): Horizontal (1×7) + Vertical (7×1) strip conv + row attention gate\n"
+        "• Module 3 (Experimental v3 CDANN): Training-only GRL; disabled in v2 after format probe",
         ha="left", va="center", fontsize=8.3, color="#222222",
         bbox=dict(boxstyle="round,pad=0.4", fc="#fafafa", ec="#999999", lw=1.0),
     )
@@ -167,7 +167,7 @@ def main() -> None:
     fig_dir.mkdir(parents=True, exist_ok=True)
     make_workflow_diagram(fig_dir / "fig00_project_workflow.png")
     make_architecture_diagram(fig_dir / "fig00b_retinalayer_cdann_arch.png")
-    print("Generated 300 dpi workflow and RetinaLayer-CDANN architecture diagrams!")
+    print("Generated 300 dpi workflow and RetinaLayer-Net architecture diagrams!")
 
 
 if __name__ == "__main__":
